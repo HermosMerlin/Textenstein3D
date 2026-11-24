@@ -1,0 +1,51 @@
+U00 证据：第一张 PPM
+====================
+
+时间：2026-11-25
+工具链：clang 22.1.6（target: x86_64-pc-windows-msvc）+ Ninja，CMake 4.3.1
+配置：CMakePresets 的 release / debug 两个 preset，均带 -Wall -Wextra -Wpedantic
+产物：out.ppm（800x600），随附 U00-first-ppm.png 为其转换结果
+
+命令与输出
+----------
+
+$ cmake --preset release && cmake --build --preset release
+  → 编译 0 warning，链接成功
+
+$ ./build/release/textenstein3d.exe ; echo "exit=$?"
+  exit=0
+
+$ stat -c %s out.ppm
+  1440015
+
+$ od -An -tu1 -N 15 out.ppm
+   80  54  10  56  48  48  32  54  48  48  10  50  53  53  10
+
+采样像素（线性值 → 编码字节）
+-----------------------------
+
+  (400, 300)  R=0.50  → 186      B=0.50 → 186   G=0 → 0
+  (200, 150)  R=0.25  → 136      G=0.25 → 136   B=0.25 → 136
+  (  0,   0)  G=1.00  → 255
+  (799, 599)  R≈1.0   → 255
+
+线性 0.5 编码为 186，与 2.2 gamma 预期一致。
+
+Debug 配置
+----------
+
+$ ./build/debug/textenstein3d.exe ; echo "exit=$?"
+  exit=0，out.ppm 同为 1440015 字节，(400,300) = 186 0 186
+
+图像检查
+--------
+
+- 红通道 x 增大而变亮，蓝通道 y 增大而变亮：无斜纹、无通道串位
+- 蓝在底部、亮色在底部：PPM 首行为图像顶部，行序正确
+- 绿通道为 |x-400|/400 * |y-300|/300，在画面中心形成十字暗带：索引正确
+
+未覆盖
+------
+
+- 未做尺寸不匹配时 write_ppm 的防御检查（见 TODO 收尾项）
+- fill_pattern 内的归一化仍写死 800/600/400/300，未使用传入的 w/h

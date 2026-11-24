@@ -1,0 +1,46 @@
+---
+Language: Cpp
+AccessModifierOffset: -4
+AlignAfterOpenBracket: DontAlign
+AlignEscapedNewlines: Left
+AlignOperands: AlignAfterOperator
+AllowShortBlocksOnASingleLine: Always
+BitFieldColonSpacing: After
+BreakAdjacentStringLiterals: false
+BreakAfterAttributes: Never
+BreakBeforeBraces: Custom
+BraceWrapping:
+  BeforeElse: true
+BreakTemplateDeclarations: Yes
+ColumnLimit: 80
+ContinuationIndentWidth: 2
+ForEachMacros:
+  - foreach
+  - Q_FOREACH
+  - BOOST_FOREACH
+  - FOR_R
+  - FOR
+  - _for
+  - _for_r
+  - loop
+IndentWidth: 4
+KeepEmptyLinesAtTheStartOfBlocks: false
+LineEnding: LF
+Macros:
+  - "BLK = blk->*[&]"
+NamespaceIndentation: All
+PointerAlignment: Left
+QualifierAlignment: Left
+ReflowComments: Never
+RequiresClausePosition: WithPreceding
+SortIncludes:
+  Enabled: false
+SpaceBeforeCtorInitializerColon: false
+SpaceBeforeInheritanceColon: false
+SpaceBeforeParens: Custom
+SpaceBeforeParensOptions:
+  AfterRequiresInClause: true
+  AfterRequiresInExpression: true
+SpaceBeforeRangeBasedForLoopColon: false
+TabWidth: 4
+...
