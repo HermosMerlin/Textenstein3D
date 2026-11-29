@@ -41,3 +41,22 @@
   - `write_ppm` 未校验 `color.size() == w*h*3`。
   - `clang-format --dry-run` 有 70 处不合规。
 - **依据**：本次提交（源码、构建文件与 `docs/` 一并提交）。
+
+---
+
+## 2026-11-29
+
+- **产出**
+  - `.gitattributes`：`* text=auto eol=lf`，`*.png` / `*.ppm` 标 binary；`CMakeLists.txt`、`CMakePresets.json`、`assets/default_map.txt` 重写为 LF。
+  - `src/main.cpp`（113 行）：两个函数移入匿名 namespace 并定义在 `main` 之前；`fill_pattern` 改 `bool`，按 `color.size()` 校验；`write_ppm` 增加 `w/h`、`path`、尺寸三项检查 + `assert`，`expected` 复用给 `reserve`，失败写 `stderr`，写失败用 `std::remove` 清理；`3` 提为 `kChannels`。
+  - `.clang-format`：`SortIncludes` 改 true，include 已排序。
+  - `docs/TODO.md` 压到 31 行、`AGENTS.md` §10 加 TODO 模板与写作约束。
+- **验证**
+  - Release / Debug 均 0 warning，`exit=0`，`out.ppm` = `1440015` 字节，头 15 字节正确，两版逐字节一致。
+  - 采样 `(799,300)` = `255 0 186`。
+  - `clang-format --dry-run src/main.cpp` 零输出；`git ls-files --eol` 无 `w/crlf`。
+  - 修掉 `write_ppm` 里重复的 `out.close()`：第二次 close 置 `failbit`，导致每次运行都删掉输出并返回 1。
+- **未完成 / 卡点**
+  - 归一化分母仍是 `w` / `h`，未改 `w-1`；末列因 gamma 取整仍为 255，2×2 判据未跑。
+  - 内层 `for(c)+switch`、魔法数 `2.2f` / `255.0f` / `"out.ppm"`、逐字节 `push_back` 未动。
+- **依据**：commit `3128d4d`、`0b2ffe8`。
