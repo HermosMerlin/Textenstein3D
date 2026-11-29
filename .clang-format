@@ -34,7 +34,7 @@ QualifierAlignment: Left
 ReflowComments: Never
 RequiresClausePosition: WithPreceding
 SortIncludes:
-  Enabled: false
+  Enabled: true
 SpaceBeforeCtorInitializerColon: false
 SpaceBeforeInheritanceColon: false
 SpaceBeforeParens: Custom
