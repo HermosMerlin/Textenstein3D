@@ -1,0 +1,6 @@
+# 文本文件：索引里存 LF，检出到工作区也用 LF（优先于 core.autocrlf）
+* text=auto eol=lf
+
+# 二进制：禁止任何换行转换
+*.png binary
+*.ppm binary
