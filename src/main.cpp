@@ -6,6 +6,7 @@
 #include <cstdio>
 #include <fstream>
 #include <ios>
+#include <iostream>
 #include <string>
 #include <vector>
 
@@ -71,6 +72,8 @@ namespace {
         bytes.reserve(expected);
 
         for (int y = 0; y < h; ++y) {
+            std::clog << "\rScanlines remaining:" << (h - y) << ' '
+                      << std::flush;
             for (int x = 0; x < w; ++x) {
                 const std::size_t i = (std::size_t(y) * w + x) * kChannels;
                 for (int c = 0; c < kChannels; ++c) {
@@ -84,6 +87,7 @@ namespace {
                 }
             }
         }
+        std::clog << "\rDone.                 \n";
 
         std::ofstream out(path, std::ios::binary | std::ios::trunc);
         if (!out) {
